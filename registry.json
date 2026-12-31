@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "name": "lxpro-aura-workshop",
+    "description": "lxpro-music 洛雪音源移植到 Aura Player 的自建插件仓库"
+  },
+  "plugins": [
+    {
+      "id": "lxpro.lx-music-source",
+      "name": "洛雪音源桥接",
+      "summary": "连接你自己运行的洛雪桥接服务，解析 LX Music 音源脚本，搜索并播放网易云、QQ、酷狗、酷我曲目。",
+      "description": "把 lxpro-music 的洛雪音源能力移植为 Aura Player 可直接安装的 HTTP_JSON 音源插件。Aura 客户端本身不执行 JavaScript，因此本插件需要配合随附的 Node.js 桥接服务（aura-lx-bridge）使用：插件只负责按 Aura 音源协议访问桥接服务，桥接服务在隔离沙箱中运行 LX Music 自定义音源脚本，解析音频地址并代理音频流。\n\n安装后在插件设置里填写 baseUrl（例如 http://192.168.1.10:17878，或你部署的 HTTPS 地址）和 token（桥接服务的访问令牌，与服务端 token 一致）。支持搜索、分页、首页与榜单；搜索覆盖网易云(wy)、QQ(tx)、酷狗(kg)、酷我(kw)，可用音质由导入的脚本决定，桥接服务默认请求 128k（在四个平台最稳妥，可在桥接配置里改为 320k 或无损，失败会自动逐档降级）。\n\n注意：本插件不内置任何音源脚本，也不内置曲库；请只导入你信任来源的洛雪脚本，并确保使用方式符合当地法律法规与各平台条款。",
+      "category": "SOURCE",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "lxpro-music",
+      "verified": false,
+      "sizeBytes": 4344,
+      "tags": ["音源", "洛雪", "LX Music", "自建桥接"],
+      "i18n": {
+        "en": {
+          "name": "LX Music Source Bridge",
+          "summary": "Search and play NetEase, QQ, Kugou and Kuwo tracks through your own LX Music source bridge.",
+          "description": "Ports lxpro-music's LX Music source support into a SOURCE plugin that Aura Player can install directly. Aura Player does not run JavaScript, so this plugin talks to the bundled Node.js bridge (aura-lx-bridge) over the standard HTTP_JSON source protocol: the bridge runs LX Music custom source scripts in isolated sandboxes, resolves audio URLs and proxies the audio stream. Enter your bridge baseUrl (for example http://192.168.1.10:17878 or your HTTPS deployment) and the bridge token in the plugin settings. Search, paging, home and charts are supported. No source script or music catalog is bundled; only import scripts from sources you trust."
+        },
+        "ja": {
+          "name": "洛雪音源ブリッジ",
+          "summary": "自前の LX Music 音源ブリッジ経由で、網易雲・QQ・酷狗・酷我の楽曲を検索・再生します。",
+          "description": "lxpro-music の洛雪音源機能を、Aura Player に直接インストールできる SOURCE プラグインへ移植したものです。Aura Player は JavaScript を実行しないため、同梱の Node.js ブリッジ（aura-lx-bridge）と HTTP_JSON 音源プロトコルで通信します。ブリッジは分離されたサンドボックスで LX Music カスタム音源スクリプトを実行し、音声 URL を解決して音声ストリームを中継します。プラグイン設定で baseUrl（例: http://192.168.1.10:17878）と token を入力してください。検索・ページング・ホーム・チャートに対応します。音源スクリプトや楽曲カタログは同梱していません。信頼できる提供元のスクリプトのみをインポートしてください。"
+        }
+      },
+      "manifestPath": "plugins/lxpro.lx-music-source/plugin.json"
+    }
+  ]
+}
