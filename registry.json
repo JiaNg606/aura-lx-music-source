@@ -16,7 +16,12 @@
       "author": "lxpro-music",
       "verified": false,
       "sizeBytes": 4344,
-      "tags": ["音源", "洛雪", "LX Music", "自建桥接"],
+      "tags": [
+        "音源",
+        "洛雪",
+        "LX Music",
+        "自建桥接"
+      ],
       "i18n": {
         "en": {
           "name": "LX Music Source Bridge",
